@@ -1,0 +1,38 @@
+CREATE TABLE accounts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    client_id BIGINT NOT NULL,
+    product_id BIGINT NOT NULL,
+    balance DECIMAL(15,2) DEFAULT 0.00,
+    interest_rate DECIMAL(5,2) DEFAULT 0.50,
+    is_recalc BOOLEAN DEFAULT FALSE,
+    card_exist BOOLEAN DEFAULT FALSE,
+    status VARCHAR(20) DEFAULT 'ACTIVE'
+);
+
+CREATE TABLE cards (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    account_id BIGINT NOT NULL,
+    card_id VARCHAR(255) NOT NULL UNIQUE,
+    payment_system VARCHAR(20) NOT NULL,
+    status VARCHAR(20) DEFAULT 'ACTIVE'
+);
+
+CREATE TABLE payments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    account_id BIGINT NOT NULL,
+    payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    amount DECIMAL(15,2) NOT NULL,
+    is_credit BOOLEAN NOT NULL,
+    payed_at TIMESTAMP,
+    type VARCHAR(50) DEFAULT 'OTHER'
+);
+
+CREATE TABLE transactions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    account_id BIGINT NOT NULL,
+    card_id BIGINT,
+    type VARCHAR(20) NOT NULL,
+    amount DECIMAL(15,2) NOT NULL,
+    status VARCHAR(20) DEFAULT 'PROCESSING',
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

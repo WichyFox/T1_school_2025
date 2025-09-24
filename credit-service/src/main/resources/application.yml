@@ -1,0 +1,28 @@
+spring:
+  profiles:
+    active: default
+  docker:
+    compose:
+      enabled: false
+  datasource:
+    url: jdbc:h2:mem:creditdb
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  port: 8083
+
+logging:
+  level:
+    com.example.HW1.credit_service: INFO

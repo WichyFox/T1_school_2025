@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  client-service:
+    build: client-service
+    ports:
+      - "8081:8081"
+
+  account-service:
+    build: account-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - client-service
+
+  credit-service:
+    build: credit-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - account-service
+
+networks:
+  bank-network:
+    driver: bridge
